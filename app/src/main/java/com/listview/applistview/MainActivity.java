@@ -7,6 +7,7 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 import android.widget.SimpleAdapter;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
@@ -88,17 +89,15 @@ public class MainActivity extends AppCompatActivity {
                     case "Outlook":
                         question = "Utilisez-vous Outlook comme client de courrier électronique ?";
                         break;
-                    default:
-                        question = "Utilisez-vous cette application ?";
                 }
 
-                Intent i = new Intent(MainActivity.this, ResultActivity.class);
-                i.putExtra("titre", titre);
-                i.putExtra("question", question);
-
-                startActivity(i);
+                Intent intent = new Intent(MainActivity.this, QuestionActivity.class);
+                intent.putExtra("titre", titre);
+                intent.putExtra("question", question);
+                startActivity(intent);
             }
-   });
+     });
+
 
 }
 }
